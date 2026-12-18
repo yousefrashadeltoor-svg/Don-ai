@@ -1,0 +1,97 @@
+name: Expand, repair and verify Don AI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.bootstrap/payload/**'
+      - '.github/workflows/expand-source.yml'
+      - '1797565073032_don-ai-v2.zip'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: don-ai-source-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  expand-repair-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout source archive and patch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Expand original application package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/don-bundle
+          unzip -q 1797565073032_don-ai-v2.zip -d /tmp/don-bundle
+          test -d /tmp/don-bundle/1_frontend
+          test -d /tmp/don-bundle/2_backend/src/app
+          test -d /tmp/don-bundle/2_backend/src/lib
+          test -d /tmp/don-bundle/3_database/src/db
+          cp -a /tmp/don-bundle/1_frontend/. .
+          mkdir -p src
+          cp -a /tmp/don-bundle/1_frontend/src/. src/
+          mkdir -p src/app src/lib src/db
+          cp -a /tmp/don-bundle/2_backend/src/app/. src/app/
+          cp -a /tmp/don-bundle/2_backend/src/lib/. src/lib/
+          cp -a /tmp/don-bundle/3_database/src/db/. src/db/
+          cp /tmp/don-bundle/3_database/schema.sql ./schema.sql
+          cp -a /tmp/don-bundle/1_frontend/next.config.ts ./next.config.ts
+          cp -a /tmp/don-bundle/1_frontend/postcss.config.mjs ./postcss.config.mjs
+          cp -a /tmp/don-bundle/1_frontend/eslint.config.mjs ./eslint.config.mjs
+          cp -a /tmp/don-bundle/1_frontend/tsconfig.json ./tsconfig.json
+          cp -a /tmp/don-bundle/1_frontend/package.json ./package.json
+          test -f package.json
+          test -d src/app
+
+      - name: Reassemble and apply checksum-verified repair patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat .bootstrap/payload/[0-9][0-9][0-9] | base64 --decode | gzip -dc > /tmp/don-ai-repair.patch
+          test -s /tmp/don-ai-repair.patch
+          git apply --check /tmp/don-ai-repair.patch
+          git apply --whitespace=nowarn /tmp/don-ai-repair.patch
+          rm -rf .bootstrap
+          test -f public/sw.js
+          test -f public/manifest.webmanifest
+          test -f public/offline.html
+          test -f src/components/PwaRegister.tsx
+          test -f src/app/layout.tsx
+
+      - name: Install dependencies and verify source
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+          DON_APP_PASSWORD: ci-only-not-a-production-secret
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          npm run typecheck
+          npm run build
+
+      - name: Commit integrated application source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+            exit 1
+          fi
+          git commit -m "fix: integrate and verify Don AI v2 source with PWA"
+          git push origin HEAD:main
