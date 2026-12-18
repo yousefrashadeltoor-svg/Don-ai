@@ -1,6 +1,6 @@
 /* Don AI offline application shell. API requests are deliberately never cached. */
 const CACHE_PREFIX = "don-ai-pwa-";
-const CACHE_VERSION = "shell-v1";
+const CACHE_VERSION = "shell-v2";
 const SHELL_CACHE = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const APP_SHELL_URL = "/";
 const PRECACHE_URLS = ["/offline.html", "/manifest.webmanifest", "/joseph-logo.svg"];
