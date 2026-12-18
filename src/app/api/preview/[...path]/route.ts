@@ -39,17 +39,17 @@ export async function GET(
   try {
     const root = sandboxRoot();
     let target = resolveInSandbox(rel || "index.html");
-    let stat = await fs.stat(target).catch(() => null);
+    let stat = await fs.stat(/*turbopackIgnore: true*/ target).catch(() => null);
 
     // Directory → index.html inside it, else a simple listing page
     if (stat?.isDirectory()) {
       const idx = path.join(target, "index.html");
-      const idxStat = await fs.stat(idx).catch(() => null);
+      const idxStat = await fs.stat(/*turbopackIgnore: true*/ idx).catch(() => null);
       if (idxStat) {
         target = idx;
         stat = idxStat;
       } else {
-        const entries = await fs.readdir(target, { withFileTypes: true });
+        const entries = await fs.readdir(/*turbopackIgnore: true*/ target, { withFileTypes: true });
         const base = `/api/preview/${rel.replace(/\/+$/, "")}`;
         const items = entries
           .map((e) => `<li><a href="${base}/${encodeURIComponent(e.name)}${e.isDirectory() ? "/" : ""}">${e.isDirectory() ? "📁" : "📄"} ${e.name}</a></li>`)
@@ -78,7 +78,7 @@ export async function GET(
       const dir = path.dirname(target);
       const relDir = dir === root ? "" : path.relative(root, dir);
       const baseHref = `/api/preview/${relDir ? `${relDir.split(path.sep).map(encodeURIComponent).join("/")}/` : ""}`;
-      let html = await fs.readFile(target, "utf8");
+      let html = await fs.readFile(/*turbopackIgnore: true*/ target, "utf8");
       const inject = `<base href="${baseHref}">`;
       if (!/<base\s/i.test(html)) {
         html = /<head[^>]*>/i.test(html)
@@ -105,7 +105,7 @@ export async function GET(
         }
         end = Math.min(end, size - 1);
         if (start > end) start = end;
-        const fh = await fs.open(target, "r");
+        const fh = await fs.open(/*turbopackIgnore: true*/ target, "r");
         const chunk = Buffer.alloc(end - start + 1);
         await fh.read(chunk, 0, chunk.length, start);
         await fh.close();
@@ -120,7 +120,7 @@ export async function GET(
       }
     }
 
-    const data = await fs.readFile(target);
+    const data = await fs.readFile(/*turbopackIgnore: true*/ target);
     return new Response(new Uint8Array(data), {
       headers: { ...baseHeaders, "Content-Length": String(data.length) },
     });
