@@ -1,0 +1,23 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/auth/route": "app/api/auth/route.js",
+  "/api/catalog/route": "app/api/catalog/route.js",
+  "/api/chat/route": "app/api/chat/route.js",
+  "/api/conversations/[id]/messages/[messageId]/route": "app/api/conversations/[id]/messages/[messageId]/route.js",
+  "/api/conversations/[id]/messages/route": "app/api/conversations/[id]/messages/route.js",
+  "/api/conversations/[id]/route": "app/api/conversations/[id]/route.js",
+  "/api/conversations/route": "app/api/conversations/route.js",
+  "/api/files/export/route": "app/api/files/export/route.js",
+  "/api/files/route": "app/api/files/route.js",
+  "/api/health/route": "app/api/health/route.js",
+  "/api/preview/[...path]/route": "app/api/preview/[...path]/route.js",
+  "/api/providers/[id]/models/route": "app/api/providers/[id]/models/route.js",
+  "/api/providers/route": "app/api/providers/route.js",
+  "/api/providers/test/route": "app/api/providers/test/route.js",
+  "/api/search/route": "app/api/search/route.js",
+  "/api/settings/route": "app/api/settings/route.js",
+  "/api/terminal/route": "app/api/terminal/route.js",
+  "/api/upload/route": "app/api/upload/route.js",
+  "/page": "app/page.js"
+}

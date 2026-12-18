@@ -1,0 +1,123 @@
+<svg xmlns="http\://www\.w3.org/2000/svg" width="1024" height="1024" viewBox="280 215 460 610" role="img" aria-labelledby="title desc">
+
+<title id="title">Joseph — gold and emerald monogram</title>
+
+<desc id="desc">Hand-redrawn vector approximation of the supplied Joseph logo. Gold and emerald faceted J with custom vector signature. Transparent background.</desc>
+
+<defs>
+
+  <linearGradient id="gold" x1=".08" y1=".15" x2=".95" y2=".85">
+
+    <stop stop-color="#f7e9b5"/><stop offset=".42" stop-color="#dfbd5a"/><stop offset=".76" stop-color="#c9a13c"/><stop offset="1" stop-color="#f4d888"/>
+
+  </linearGradient>
+
+  <linearGradient id="topGold" x1="0" y1="0" x2=".9" y2="1">
+
+    <stop stop-color="#f8edc3"/><stop offset=".55" stop-color="#e7cb7c"/><stop offset="1" stop-color="#d7b34c"/>
+
+  </linearGradient>
+
+  <linearGradient id="green" x1="0" y1=".1" x2="1" y2=".8">
+
+    <stop stop-color="#517a59"/><stop offset=".42" stop-color="#21685d"/><stop offset="1" stop-color="#07534b"/>
+
+  </linearGradient>
+
+  <linearGradient id="stem" x1="0" y1="0" x2="1" y2=".7">
+
+    <stop stop-color="#689575"/><stop offset=".38" stop-color="#3d745f"/><stop offset="1" stop-color="#1a6657"/>
+
+  </linearGradient>
+
+  <linearGradient id="curl" x1="0" y1="0" x2=".2" y2="1">
+
+    <stop stop-color="#267c6c"/><stop offset=".6" stop-color="#185b4f"/><stop offset="1" stop-color="#214b3c"/>
+
+  </linearGradient>
+
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+
+    <stop stop-color="#f5e6b0"/><stop offset=".45" stop-color="#c8a64c"/><stop offset="1" stop-color="#f8e6a6"/>
+
+  </linearGradient>
+
+  <clipPath id="jClip"><path d="M463 232H635V473C635 546 581 602 512 602C444 602 389 548 389 476L469 430V477C469 504 488 525 513 525C536 525 555 504 555 478V352Z"/></clipPath>
+
+</defs>
+
+<!-- All visible elements are vectors. No embedded raster image or font dependency. -->
+
+<g clip-path="url(#jClip)">
+
+  <path d="M463 232H635V473C635 546 581 602 512 602C444 602 389 548 389 476L469 430V477C469 504 488 525 513 525C536 525 555 504 555 478V352Z" fill="url(#gold)"/>
+
+  <path d="M463 232H635L555 303V352Z" fill="url(#topGold)"/>
+
+  <path d="M463 232H635L555 303H514Z" fill="#fff5d2" opacity=".12"/>
+
+  <path d="M555 302L635 232V457L555 501Z" fill="url(#stem)"/>
+
+  <path d="M555 303L635 232V302L593 403L555 352Z" fill="#3e704f" opacity=".44"/>
+
+  <path d="M635 302V458L546 512Z" fill="url(#gold)"/>
+
+  <path d="M593 403L635 458L546 512Z" fill="#9f9957" opacity=".58"/>
+
+  <path d="M389 476L469 430V477C469 504 488 525 513 525L434 574C406 550 390 517 389 476Z" fill="url(#gold)"/>
+
+  <path d="M389 476L469 430V477C469 504 488 525 513 525L465 511Z" fill="#fff1c0" opacity=".25"/>
+
+  <path d="M433 575L635 458V474C635 546 581 602 512 602C481 602 453 592 433 575Z" fill="url(#curl)"/>
+
+  <path d="M433 575L546 512L508 602C480 601 453 592 433 575Z" fill="#517259" opacity=".6"/>
+
+  <path d="M546 512L590 569C568 589 541 600 508 602Z" fill="#367461" opacity=".23"/>
+
+  <path d="M546 512L532 543L590 569L635 458Z" fill="#31917c" opacity=".13"/>
+
+  <path d="M555 302L635 232" fill="none" stroke="#165a4d" stroke-width="6" opacity=".7"/>
+
+  <path d="M558 303V477C558 498 548 515 533 523" fill="none" stroke="#90b79a" stroke-width="3" opacity=".32"/>
+
+  <path d="M463 234H631" fill="none" stroke="#fff4cf" stroke-width="4" opacity=".75"/>
+
+</g>
+
+<path d="M463 232H635V473C635 546 581 602 512 602C444 602 389 548 389 476L469 430V477C469 504 488 525 513 525C536 525 555 504 555 478V352Z" fill="none" stroke="url(#rim)" stroke-width="3"/>
+
+<path d="M555 352V302L635 232V473C635 546 581 602 512 602C482 602 454 592 433 575" fill="none" stroke="#1a5a4b" stroke-width="3" opacity=".85"/>
+
+<!-- Joseph: custom hand-drawn paths, not editable text. -->
+
+<g fill="none" stroke="#192c27" stroke-linecap="round" stroke-linejoin="round">
+
+  <!-- Capital J and its sweeping cross-stroke -->
+
+  <path d="M347 718C327 715 330 692 343 674C358 653 383 636 399 634C418 631 417 646 411 671C400 715 383 761 360 790C345 809 329 819 318 812C301 802 314 776 331 761C354 741 384 729 426 713" stroke-width="8.2"/>
+
+  <!-- o -->
+
+  <path d="M447 703C436 699 424 717 421 734C417 751 428 757 439 747C451 736 460 715 456 706C452 696 442 700 439 709C436 723 451 740 479 718" stroke-width="7.8"/>
+
+  <!-- s -->
+
+  <path d="M502 703C509 691 495 690 487 698C471 714 494 732 496 746C498 758 485 769 475 767C462 765 469 752 481 746C493 740 507 732 520 721" stroke-width="7.5"/>
+
+  <!-- e -->
+
+  <path d="M520 725C535 726 549 717 553 707C558 693 541 699 532 709C518 724 514 744 524 750C537 757 555 743 574 722" stroke-width="7.8"/>
+
+  <!-- p and descender -->
+
+  <path d="M586 696C576 720 558 778 549 813" stroke-width="9"/>
+
+  <path d="M576 725C588 709 600 698 610 701C625 706 616 730 602 742C594 750 581 755 580 750C578 743 602 737 619 733C628 730 636 724 643 718" stroke-width="7.7"/>
+
+  <!-- h with tall loop -->
+
+  <path d="M633 751C645 716 660 674 675 647C683 633 693 627 696 635C702 650 673 686 648 704M638 737C651 716 667 701 678 704C693 710 669 737 675 748C682 761 703 735 712 720" stroke-width="7.7"/>
+
+</g>
+
+</svg>

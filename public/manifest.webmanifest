@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Don AI — Joseph Workspace",
+  "short_name": "Don AI",
+  "description": "Private AI workspace with chat, providers, coding tools and local offline shell.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "lang": "ar",
+  "dir": "rtl",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/joseph-logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
