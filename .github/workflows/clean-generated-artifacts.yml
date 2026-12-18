@@ -1,0 +1,56 @@
+name: Remove generated artifacts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/clean-generated-artifacts.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Remove build output and dependency directories
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf .next node_modules .turbo .vercel out build dist coverage playwright-report test-results
+          rm -f tsconfig.tsbuildinfo
+          find . -type d -name node_modules -prune -exec rm -rf {} + 2>/dev/null || true
+          cat > .gitignore <<'EOF'
+          node_modules/
+          .next/
+          out/
+          build/
+          dist/
+          coverage/
+          playwright-report/
+          test-results/
+          .turbo/
+          .vercel/
+          .env
+          .env.*
+          !.env.example
+          *.tsbuildinfo
+          *.log
+          .DS_Store
+          Thumbs.db
+          workspace/
+          .cache/
+          EOF
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No generated artifacts were present."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: remove generated artifacts and ignore build caches"
+          git push origin HEAD:main
